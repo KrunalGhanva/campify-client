@@ -144,7 +144,8 @@ export default function ChatWidget() {
         });
 
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
+        // `error` is an object ({ code, message }) in chatbot v2, a string in v1
+        if (!res.ok) throw new Error(data.error?.message || data.error || `Error ${res.status}`);
 
         setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }]);
       } catch (e) {
