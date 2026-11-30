@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMatch, useNavigate } from 'react-router-dom';
 import Icon from './ui/Icon';
+import ChatCampgroundCard from './ChatCampgroundCard';
+import { parseInline, campgroundIds } from '../utils/chatMarkdown';
 import './chatWidget.css';
 
 const CHATBOT_URL = import.meta.env.VITE_CHATBOT_URL || 'http://localhost:4000';
@@ -20,52 +22,39 @@ const GREETING = {
 
 // ── Safe inline Markdown renderer ─────────────────────────────
 // Handles: [text](url)  **bold**  — no dangerouslySetInnerHTML
-function renderInline(text, navigate) {
-  const parts = [];
-  // Match [label](url) or **bold**
-  const re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|\*\*([^*]+)\*\*/g;
-  let last = 0;
-  let m;
-  let key = 0;
-
-  while ((m = re.exec(text)) !== null) {
-    if (m.index > last) parts.push(text.slice(last, m.index));
-
-    if (m[1]) {
-      // Link
-      const label = m[1];
-      const href = m[2];
-      const isInternal =
-        typeof window !== 'undefined' && href.startsWith(window.location.origin);
-      parts.push(
-        <a
-          key={key++}
-          href={href}
-          {...(!isInternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          onClick={(e) => {
-            if (isInternal) {
-              e.preventDefault();
-              navigate(href.slice(window.location.origin.length));
-            }
-          }}
-        >
-          {label}
-        </a>
-      );
-    } else {
-      // Bold
-      parts.push(<strong key={key++}>{m[3]}</strong>);
+function renderTokens(tokens, navigate) {
+  return tokens.map((token, key) => {
+    if (token.type === 'text') return token.text;
+    if (token.type === 'bold') {
+      return <strong key={key}>{renderTokens(token.children, navigate)}</strong>;
     }
-    last = re.lastIndex;
-  }
-
-  if (last < text.length) parts.push(text.slice(last));
-  return parts;
+    const { label, href } = token;
+    const isInternal =
+      typeof window !== 'undefined' && href.startsWith(window.location.origin);
+    return (
+      <a
+        key={key}
+        href={href}
+        {...(!isInternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        onClick={(e) => {
+          if (isInternal) {
+            e.preventDefault();
+            navigate(href.slice(window.location.origin.length));
+          }
+        }}
+      >
+        {label}
+      </a>
+    );
+  });
 }
+
+const renderInline = (text, navigate) => renderTokens(parseInline(text), navigate);
 
 // ── Message component ─────────────────────────────────────────
 function Message({ role, content, navigate }) {
   const lines = content.split('\n');
+  const cardIds = role === 'assistant' ? campgroundIds(content).slice(0, 5) : [];
   return (
     <div className={`cw-msg cw-${role}`}>
       {lines.map((line, idx) => {
@@ -80,6 +69,11 @@ function Message({ role, content, navigate }) {
         }
         return <p key={idx}>{renderInline(line, navigate)}</p>;
       })}
+      {cardIds.length > 0 && (
+        <div className="cw-cards">
+          {cardIds.map((id) => <ChatCampgroundCard key={id} id={id} />)}
+        </div>
+      )}
     </div>
   );
 }
