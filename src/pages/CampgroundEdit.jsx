@@ -16,7 +16,7 @@ const CampgroundEdit = () => {
 
     const [campground, setCampground]     = useState(null);
     const [loading, setLoading]           = useState(true);
-    const [formData, setFormData]         = useState({ title: '', location: '', price: '', description: '' });
+    const [formData, setFormData]         = useState({ title: '', location: '', price: '', description: '', amenities: [] });
     const [newImages, setNewImages]       = useState([]);
     const [newPreviews, setNewPreviews]   = useState([]);
     const [deleteImages, setDeleteImages] = useState([]);
@@ -38,6 +38,7 @@ const CampgroundEdit = () => {
                     location:    data.campground.location,
                     price:       data.campground.price,
                     description: data.campground.description,
+                    amenities:   data.campground.amenities || [],
                 });
             } catch {
                 showFlash('danger', 'Cannot find that campground!');
@@ -84,6 +85,8 @@ const CampgroundEdit = () => {
         data.append('campground[location]',    formData.location);
         data.append('campground[price]',       formData.price);
         data.append('campground[description]', formData.description);
+        // The empty entry tells the server the list was sent, even when nothing is ticked.
+        ['', ...formData.amenities].forEach(a => data.append('campground[amenities][]', a));
         newImages.forEach(f => data.append('image', f));
         deleteImages.forEach(fn => data.append('deleteImages[]', fn));
 
@@ -112,7 +115,8 @@ const CampgroundEdit = () => {
             </div>
 
             <form className="stack" onSubmit={handleSubmit} noValidate encType="multipart/form-data">
-                <CampgroundFields formData={formData} errors={errors} onChange={handleChange} />
+                <CampgroundFields formData={formData} errors={errors} onChange={handleChange}
+                    onAmenitiesChange={amenities => setFormData(prev => ({ ...prev, amenities }))} />
 
                 {campground.images?.length > 0 && (
                     <div className="field">

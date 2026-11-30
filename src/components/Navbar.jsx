@@ -57,6 +57,12 @@ const Navbar = () => {
                         <li><NavLink className={linkClass} to="/campgrounds" end onClick={close}>Campgrounds</NavLink></li>
                         <li><NavLink className={linkClass} to="/about" onClick={close}>About</NavLink></li>
                         <li><NavLink className={linkClass} to="/contact" onClick={close}>Contact</NavLink></li>
+                        {currentUser && (
+                            <>
+                                <li><NavLink className={linkClass} to="/wishlist" onClick={close}>Wishlist</NavLink></li>
+                                <li><NavLink className={linkClass} to="/bookings" onClick={close}>Bookings</NavLink></li>
+                            </>
+                        )}
                     </ul>
 
                     <ul className="nav__auth">
@@ -79,12 +85,14 @@ const Navbar = () => {
                                     <NavLink className={linkClass} to="/profile" onClick={close}>
                                         <span className="nav__user">
                                             <img className="avatar" src={avatarUrl} alt="" />
-                                            {currentUser.username}
+                                            <span className="nav__name">{currentUser.username}</span>
                                         </span>
                                     </NavLink>
                                 </li>
                                 <li>
-                                    <Button variant="ghost" icon="logout" loading={loggingOut} onClick={handleLogout}>Log out</Button>
+                                    <Button variant="ghost" icon="logout" loading={loggingOut} onClick={handleLogout} title="Log out">
+                                        <span className="nav__logout-text">Log out</span>
+                                    </Button>
                                 </li>
                             </>
                         )}

@@ -1,7 +1,9 @@
 import { Input, Textarea, Icon } from './ui';
+import { AMENITIES } from '../utils/amenities';
+import AmenityPicker from './AmenityPicker';
 
 /** Presentational fields shared by the New and Edit campground pages. State stays in the page. */
-export const CampgroundFields = ({ formData, errors, onChange }) => (
+export const CampgroundFields = ({ formData, errors, onChange, onAmenitiesChange }) => (
     <>
         <Input label="Title" id="title" name="title" type="text" maxLength="100"
             placeholder="Blue Ridge Summit Camp"
@@ -17,6 +19,7 @@ export const CampgroundFields = ({ formData, errors, onChange }) => (
             placeholder="Terrain, facilities, best season, what makes it worth the drive."
             hint={`${formData.description.length}/2000`}
             value={formData.description} onChange={onChange} error={errors.description} />
+        <AmenityPicker legend="Amenities" options={AMENITIES} selected={formData.amenities} onChange={onAmenitiesChange} />
     </>
 );
 

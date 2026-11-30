@@ -26,6 +26,8 @@ import ErrorPage from './pages/ErrorPage';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Forbidden from './pages/Forbidden';
+import Wishlist from './pages/Wishlist';
+import Bookings from './pages/Bookings';
 
 // Admin layout & pages
 import AdminLayout from './components/AdminLayout';
@@ -63,6 +65,8 @@ const router = createBrowserRouter([
         path: "/profile",
         element: <ProtectedRoute><UserProfile /></ProtectedRoute>
       },
+      { path: "/wishlist", element: <ProtectedRoute><Wishlist /></ProtectedRoute> },
+      { path: "/bookings", element: <ProtectedRoute><Bookings /></ProtectedRoute> },
       { path: "/forbidden", element: <Forbidden /> },
     ]
   },

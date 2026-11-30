@@ -7,6 +7,9 @@ import { AuthContext } from '../context/AuthContext';
 import { FlashContext } from '../context/FlashContext';
 import ReviewList from '../components/ReviewList';
 import ReviewForm from '../components/ReviewForm';
+import BookingForm from '../components/BookingForm';
+import WishlistButton from '../components/WishlistButton';
+import { amenityLabel } from '../utils/amenities';
 import LoadingSpinner from '../components/LoadingSpinner';
 import StarRating from '../components/StarRating';
 import { Button, Modal, Alert, Icon } from '../components/ui';
@@ -122,12 +125,15 @@ const CampgroundShow = () => {
                         {campground.author?.username && <span>· Listed by {campground.author.username}</span>}
                     </p>
                 </div>
-                {isAuthor && (
-                    <div className="row-gap">
-                        <Button icon="edit" to={`/campgrounds/${campground._id}/edit`}>Edit</Button>
-                        <Button variant="danger-ghost" icon="trash" onClick={() => setShowDeleteModal(true)}>Delete</Button>
-                    </div>
-                )}
+                <div className="row-gap">
+                    <WishlistButton campgroundId={campground._id} title={campground.title} />
+                    {isAuthor && (
+                        <>
+                            <Button icon="edit" to={`/campgrounds/${campground._id}/edit`}>Edit</Button>
+                            <Button variant="danger-ghost" icon="trash" onClick={() => setShowDeleteModal(true)}>Delete</Button>
+                        </>
+                    )}
+                </div>
             </div>
 
             {images.length > 0 && (
@@ -167,6 +173,13 @@ const CampgroundShow = () => {
                             </div>
                         </div>
                         <p className="prose">{campground.description || 'No description provided.'}</p>
+                        {campground.amenities?.length > 0 && (
+                            <ul className="amenities" aria-label="Amenities">
+                                {campground.amenities.map(a => (
+                                    <li key={a}><Icon name="check" size={14} /> {amenityLabel(a)}</li>
+                                ))}
+                            </ul>
+                        )}
                     </section>
 
                     <hr className="divider" />
@@ -195,6 +208,23 @@ const CampgroundShow = () => {
                     ) : (
                         <Alert variant="warning">Map unavailable. Set <code>VITE_MAPBOX_TOKEN</code> to enable it.</Alert>
                     )}
+
+                    <section className="panel" aria-labelledby="book-h">
+                        <h2 id="book-h" className="section-h">Book a stay</h2>
+                        {isAuthor ? (
+                            <div className="stack">
+                                <p className="muted">This is your campground.</p>
+                                <div><Button to="/bookings">View booking requests</Button></div>
+                            </div>
+                        ) : currentUser ? (
+                            <BookingForm key={campground._id} campgroundId={campground._id} price={campground.price} />
+                        ) : (
+                            <div className="stack">
+                                <p className="muted">Log in to request dates.</p>
+                                <div><Button variant="primary" to="/login">Log in</Button></div>
+                            </div>
+                        )}
+                    </section>
 
                     <section className="panel" aria-labelledby="leave-h">
                         <h2 id="leave-h" className="section-h">Leave a review</h2>

@@ -4,13 +4,15 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import { getAllCampgrounds } from '../api/campgrounds';
 import CampgroundCard from '../components/CampgroundCard';
 import LoadingSpinner from '../components/LoadingSpinner';
-import { Button, Alert, EmptyState, Icon } from '../components/ui';
+import CampgroundFilters, { NO_FILTERS } from '../components/CampgroundFilters';
+import { filterCampgrounds } from '../utils/filters';
+import { Button, Alert, EmptyState } from '../components/ui';
 
 const CampgroundList = () => {
     const [campgrounds, setCampgrounds] = useState([]);
     const [loading, setLoading]         = useState(true);
     const [error, setError]             = useState('');
-    const [search, setSearch]           = useState('');
+    const [filters, setFilters]         = useState(NO_FILTERS);
     const mapContainerRef = useRef(null);
     const mapRef          = useRef(null);
     const mapToken        = import.meta.env.VITE_MAPBOX_TOKEN;
@@ -122,11 +124,8 @@ const CampgroundList = () => {
         return () => { if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; } };
     }, [loading, campgrounds, mapToken]);
 
-    const filtered = campgrounds.filter(c =>
-        !search ||
-        c.title?.toLowerCase().includes(search.toLowerCase()) ||
-        c.location?.toLowerCase().includes(search.toLowerCase())
-    );
+    const filtered = filterCampgrounds(campgrounds, filters);
+    const isFiltered = Object.keys(NO_FILTERS).some(k => String(filters[k]) !== String(NO_FILTERS[k]));
 
     if (loading) return <LoadingSpinner label="Loading campgrounds…" />;
     if (error) {
@@ -154,20 +153,7 @@ const CampgroundList = () => {
             )}
 
             {campgrounds.length > 0 && (
-                <form className="toolbar" role="search" onSubmit={e => e.preventDefault()}>
-                    <div className="input-icon toolbar__search">
-                        <Icon name="search" size={16} />
-                        <input
-                            type="search"
-                            className="input"
-                            aria-label="Search campgrounds by name or location"
-                            placeholder="Search by name or location"
-                            value={search}
-                            onChange={e => setSearch(e.target.value)}
-                        />
-                    </div>
-                    {search && <span className="muted" role="status">{filtered.length} result{filtered.length !== 1 ? 's' : ''}</span>}
-                </form>
+                <CampgroundFilters filters={filters} onChange={setFilters} isFiltered={isFiltered} count={filtered.length} />
             )}
 
             {!campgrounds.length ? (
@@ -181,9 +167,9 @@ const CampgroundList = () => {
                 <EmptyState
                     icon="search"
                     title="No matches"
-                    action={<Button onClick={() => setSearch('')}>Clear search</Button>}
+                    action={<Button onClick={() => setFilters(NO_FILTERS)}>Clear filters</Button>}
                 >
-                    Nothing matches “{search}”. Try a different name or place.
+                    No campground matches these filters. Try removing one.
                 </EmptyState>
             ) : (
                 <div className="camp-grid">

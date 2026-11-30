@@ -10,7 +10,7 @@ const CampgroundNew = () => {
     const navigate = useNavigate();
     const { showFlash } = useContext(FlashContext);
 
-    const [formData, setFormData] = useState({ title: '', location: '', price: '', description: '' });
+    const [formData, setFormData] = useState({ title: '', location: '', price: '', description: '', amenities: [] });
     const [images, setImages]     = useState([]);
     const [previews, setPreviews] = useState([]);
     const [errors, setErrors]     = useState({});
@@ -48,6 +48,8 @@ const CampgroundNew = () => {
         data.append('campground[location]',    formData.location);
         data.append('campground[price]',       formData.price);
         data.append('campground[description]', formData.description);
+        // The empty entry tells the server the list was sent, even when nothing is ticked.
+        ['', ...formData.amenities].forEach(a => data.append('campground[amenities][]', a));
         images.forEach(f => data.append('image', f));
 
         setSubmitting(true);
@@ -72,7 +74,8 @@ const CampgroundNew = () => {
             </div>
 
             <form className="stack" onSubmit={handleSubmit} noValidate encType="multipart/form-data">
-                <CampgroundFields formData={formData} errors={errors} onChange={handleChange} />
+                <CampgroundFields formData={formData} errors={errors} onChange={handleChange}
+                    onAmenitiesChange={amenities => setFormData(prev => ({ ...prev, amenities }))} />
 
                 <div className="field">
                     <label className="field__label" htmlFor="formFileMultiple">Photos <span className="field__opt">(optional)</span></label>
