@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useRef, useContext } from 'react';
-import { getAdminUsers, toggleUserRole, toggleUserSuspend, deleteAdminUser } from '../../api/admin';
+import { getAdminUsers, toggleUserSuspend, deleteAdminUser } from '../../api/admin';
 import { FlashContext } from '../../context/FlashContext';
 import { AuthContext } from '../../context/AuthContext';
 import { Button, Table, Pagination, Modal, Badge, EmptyState, Loading, Select, Icon } from '../../components/ui';
@@ -64,19 +64,6 @@ const AdminUsers = () => {
     const handleRoleFilter = (e) => { setRoleFilter(e.target.value); setPage(1); };
 
     /* ── Actions ─────────────────────────────────────────────── */
-    const handleToggleRole = async (user) => {
-        setBusyId(user._id);
-        try {
-            const res = await toggleUserRole(user._id);
-            showFlash('success', res.message);
-            fetchUsers();
-        } catch (err) {
-            showFlash('danger', err.response?.data?.error || 'Failed to update role.');
-        } finally {
-            setBusyId(null);
-        }
-    };
-
     const handleToggleSuspend = async (user) => {
         setBusyId(user._id);
         try {
@@ -192,14 +179,6 @@ const AdminUsers = () => {
                                     <Button
                                         size="sm"
                                         loading={busyId === u._id}
-                                        onClick={() => handleToggleRole(u)}
-                                        disabled={!!busyId || isSelf(u)}
-                                        aria-label={`${u.role === 'admin' ? 'Demote' : 'Promote'} ${u.username}`}
-                                    >
-                                        {u.role === 'admin' ? 'Demote' : 'Promote'}
-                                    </Button>{' '}
-                                    <Button
-                                        size="sm"
                                         onClick={() => handleToggleSuspend(u)}
                                         disabled={!!busyId || isSelf(u)}
                                         aria-label={`${u.suspended ? 'Reactivate' : 'Suspend'} ${u.username}`}
