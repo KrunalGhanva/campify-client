@@ -10,7 +10,7 @@ const CampgroundNew = () => {
     const navigate = useNavigate();
     const { showFlash } = useContext(FlashContext);
 
-    const [formData, setFormData] = useState({ title: '', location: '', price: '', description: '', amenities: [] });
+    const [formData, setFormData] = useState({ title: '', location: '', district: '', price: '', description: '', amenities: [] });
     const [images, setImages]     = useState([]);
     const [previews, setPreviews] = useState([]);
     const [errors, setErrors]     = useState({});
@@ -46,7 +46,8 @@ const CampgroundNew = () => {
         const data = new FormData();
         data.append('campground[title]',       formData.title);
         data.append('campground[location]',    formData.location);
-        data.append('campground[price]',       formData.price);
+        data.append('campground[district]',    formData.district);
+        data.append('campground[price]',      formData.price);
         data.append('campground[description]', formData.description);
         // The empty entry tells the server the list was sent, even when nothing is ticked.
         ['', ...formData.amenities].forEach(a => data.append('campground[amenities][]', a));

@@ -174,7 +174,7 @@ const MyCampgroundsTab = ({ campgrounds, loading, onDelete }) => {
                                             </div>
                                         </div>
                                     </td>
-                                    <td className="num">${c.price}</td>
+                                    <td className="num">₹{c.price}</td>
                                     <td>
                                         {avg !== null
                                             ? <span className="row-gap"><StarRating rating={Math.round(avg)} readOnly size="sm" /><span className="muted">({c.reviews.length})</span></span>

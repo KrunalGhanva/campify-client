@@ -96,7 +96,7 @@ const AdminDashboard = () => {
                                 <tr key={c._id}>
                                     <td><strong>{c.title}</strong></td>
                                     <td>{c.author?.username || '—'}</td>
-                                    <td className="num">${c.price}</td>
+                                    <td className="num">₹{c.price}</td>
                                 </tr>
                             ))}
                         </tbody>

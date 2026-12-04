@@ -12,7 +12,10 @@ export const CampgroundFields = ({ formData, errors, onChange, onAmenitiesChange
             placeholder="Asheville, North Carolina"
             hint="Used to place the campground on the map."
             value={formData.location} onChange={onChange} error={errors.location} />
-        <Input label="Price per night (USD)" id="price" name="price" type="number" min="0" step="0.01" inputMode="decimal"
+        <Input label="District" id="district" name="district" type="text" maxLength="100"
+            placeholder="Nainital"
+            value={formData.district} onChange={onChange} error={errors.district} />
+        <Input label="Price per night (INR)" id="price" name="price" type="number" min="0" step="0.01" inputMode="decimal"
             placeholder="0.00"
             value={formData.price} onChange={onChange} error={errors.price} />
         <Textarea label="Description" id="description" name="description" rows={6} maxLength="2000"

@@ -46,7 +46,7 @@ const CampgroundFilters = ({ filters, onChange, isFiltered, count }) => {
                     <input type="search" className="input" aria-label="Search campgrounds by name or location"
                         placeholder="Search by name or location" value={filters.search} onChange={field('search')} />
                 </div>
-                <Input label="Max price ($)" id="filter-price" type="number" min="0" fieldClassName="toolbar__select"
+                <Input label="Max price (₹)" id="filter-price" type="number" min="0" fieldClassName="toolbar__select"
                     placeholder="Any" value={filters.maxPrice} onChange={field('maxPrice')} />
                 <Select label="Rating" id="filter-rating" fieldClassName="toolbar__select"
                     value={filters.minRating} onChange={field('minRating')}>

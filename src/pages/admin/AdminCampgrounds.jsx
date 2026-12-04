@@ -124,9 +124,9 @@ const AdminCampgrounds = () => {
                                         <strong>{c.title}</strong>
                                     </div>
                                 </td>
-                                <td className="muted">{c.location}</td>
+                                <td className="muted">{[c.location, c.district].filter(Boolean).join(', ')}</td>
                                 <td>{c.author?.username || '—'}</td>
-                                <td className="num">${c.price}</td>
+                                <td className="num">₹{c.price}</td>
                                 <td className="actions">
                                     <Button size="sm" variant="ghost" iconOnly aria-label={`View ${c.title} on site`}
                                         to={`/campgrounds/${c._id}`} target="_blank" rel="noreferrer">

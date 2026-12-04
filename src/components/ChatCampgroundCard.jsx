@@ -30,7 +30,7 @@ const ChatCampgroundCard = ({ id }) => {
             <span className="cw-card-text">
                 <span className="cw-card-title">{campground.title}</span>
                 <span className="cw-card-meta">{campground.location}</span>
-                <span className="cw-card-meta">${campground.price} / night</span>
+                <span className="cw-card-meta">₹{campground.price} / night</span>
             </span>
         </Link>
     );

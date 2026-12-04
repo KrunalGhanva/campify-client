@@ -8,6 +8,9 @@ export const validateCampground = (values) => {
     if (required(values.location)) errors.location = 'Enter a location.';
     else if (values.location.trim().length > 200) errors.location = 'Location must be 200 characters or fewer.';
 
+    if (required(values.district)) errors.district = 'Enter a district.';
+    else if (values.district.trim().length > 100) errors.district = 'District must be 100 characters or fewer.';
+
     const price = Number(values.price);
     if (required(values.price)) errors.price = 'Enter a nightly price.';
     else if (!Number.isFinite(price) || price < 0) errors.price = 'Price must be a number that is zero or more.';

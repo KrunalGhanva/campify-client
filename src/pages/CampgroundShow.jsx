@@ -121,7 +121,7 @@ const CampgroundShow = () => {
                 <div>
                     <h1>{campground.title}</h1>
                     <p className="row-gap">
-                        <span><Icon name="pin" size={14} /> {campground.location}</span>
+                        <span><Icon name="pin" size={14} /> {[campground.location, campground.district].filter(Boolean).join(', ')}</span>
                         {campground.author?.username && <span>· Listed by {campground.author.username}</span>}
                     </p>
                 </div>
@@ -161,7 +161,7 @@ const CampgroundShow = () => {
                         <div className="facts">
                             <div>
                                 <div className="facts__k">Price</div>
-                                <div className="facts__v">${campground.price}<span className="muted"> / night</span></div>
+                                <div className="facts__v">₹{campground.price}<span className="muted"> / night</span></div>
                             </div>
                             <div>
                                 <div className="facts__k">Rating</div>

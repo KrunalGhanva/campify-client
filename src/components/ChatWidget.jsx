@@ -9,7 +9,7 @@ const CHATBOT_URL = import.meta.env.VITE_CHATBOT_URL || 'http://localhost:4000';
 
 const SUGGESTIONS = [
   'Best rated campgrounds?',
-  'Cheap camping under $25/night',
+  'Cheap camping under ₹2000/night',
   'Tips for a first camping trip',
   'Pet-friendly campgrounds?',
 ];

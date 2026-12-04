@@ -16,7 +16,7 @@ const CampgroundEdit = () => {
 
     const [campground, setCampground]     = useState(null);
     const [loading, setLoading]           = useState(true);
-    const [formData, setFormData]         = useState({ title: '', location: '', price: '', description: '', amenities: [] });
+    const [formData, setFormData]         = useState({ title: '', location: '', district: '', price: '', description: '', amenities: [] });
     const [newImages, setNewImages]       = useState([]);
     const [newPreviews, setNewPreviews]   = useState([]);
     const [deleteImages, setDeleteImages] = useState([]);
@@ -36,6 +36,7 @@ const CampgroundEdit = () => {
                 setFormData({
                     title:       data.campground.title,
                     location:    data.campground.location,
+                    district:    data.campground.district || '',
                     price:       data.campground.price,
                     description: data.campground.description,
                     amenities:   data.campground.amenities || [],
@@ -83,7 +84,8 @@ const CampgroundEdit = () => {
         const data = new FormData();
         data.append('campground[title]',       formData.title);
         data.append('campground[location]',    formData.location);
-        data.append('campground[price]',       formData.price);
+        data.append('campground[district]',    formData.district);
+        data.append('campground[price]',      formData.price);
         data.append('campground[description]', formData.description);
         // The empty entry tells the server the list was sent, even when nothing is ticked.
         ['', ...formData.amenities].forEach(a => data.append('campground[amenities][]', a));

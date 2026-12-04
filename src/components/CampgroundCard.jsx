@@ -28,7 +28,7 @@ const CampgroundCard = ({ campground, onWishlistChange }) => {
                     <Link to={`/campgrounds/${campground._id}`}>{campground.title}</Link>
                 </h2>
                 <p className="camp-card__loc muted">
-                    <Icon name="pin" size={14} /> {campground.location}
+                    <Icon name="pin" size={14} /> {[campground.location, campground.district].filter(Boolean).join(', ')}
                     {campground.distanceKm !== undefined && <strong> · {Math.round(campground.distanceKm).toLocaleString()} km</strong>}
                 </p>
                 <p className="camp-card__desc muted">{campground.description || 'No description provided.'}</p>
@@ -38,7 +38,7 @@ const CampgroundCard = ({ campground, onWishlistChange }) => {
                     </p>
                 )}
                 <div className="camp-card__foot">
-                    <span className="camp-card__price"><strong>${campground.price}</strong> <span className="muted">/ night</span></span>
+                    <span className="camp-card__price"><strong>₹{campground.price}</strong> <span className="muted">/ night</span></span>
                     {avgRating !== null ? (
                         <span className="camp-card__rating" aria-label={`Rated ${avgRating.toFixed(1)} from ${reviewCount} review${reviewCount !== 1 ? 's' : ''}`}>
                             <Icon name="star" size={14} filled /> {avgRating.toFixed(1)} <span className="muted">({reviewCount})</span>

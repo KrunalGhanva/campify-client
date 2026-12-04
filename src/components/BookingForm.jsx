@@ -83,7 +83,7 @@ const BookingForm = ({ campgroundId, price }) => {
 
             {nights > 0 && !clash && (
                 <p role="status">
-                    ${price} × {nights} night{nights !== 1 ? 's' : ''} = <strong>${Math.round(price * nights * 100) / 100}</strong>
+                    ₹{price} × {nights} night{nights !== 1 ? 's' : ''} = <strong>₹{Math.round(price * nights * 100) / 100}</strong>
                 </p>
             )}
             {(error || clash) && <p className="field__error" role="alert">{error || 'Those dates are already booked.'}</p>}

@@ -20,7 +20,7 @@ const BookingRow = ({ booking, children }) => (
                 : <span>Campground removed</span>}
             <span className="muted">
                 {formatDay(booking.checkIn)} – {formatDay(booking.checkOut)} · {booking.nights} night{booking.nights !== 1 ? 's' : ''}
-                {' '}· {booking.guests} guest{booking.guests !== 1 ? 's' : ''} · ${booking.totalPrice}
+                {' '}· {booking.guests} guest{booking.guests !== 1 ? 's' : ''} · ₹{booking.totalPrice}
             </span>
             {booking.guest?.username && <span>Requested by <strong>{booking.guest.username}</strong></span>}
             {booking.note && <span className="muted">“{booking.note}”</span>}
